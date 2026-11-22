@@ -14,6 +14,8 @@ public abstract class AbstractAgent : IAgent
     public virtual string ProcessName => DEFAULT_PROCESS_NAME;
     public virtual string ConfigFilesFunctionName { get; }
     public virtual ConfigFileInfo[] GetConfigFiles() => null;
+    private CancellationTokenSource cts;
+    protected CancellationToken AgentStartCancellationToken { get; private set; }
 
     public virtual void Init()
     {
@@ -25,13 +27,54 @@ public abstract class AbstractAgent : IAgent
         functionDict[function.Id] = function;
     }
 
-    public virtual void Start()
+    void IAgent.Start()
     {
+        cts?.Cancel();
+        cts = new CancellationTokenSource();
+        AgentStartCancellationToken = cts.Token;
+
         AgentContext.RaiseEvent_FunctionListChanged();
+        try
+        {
+            Start();
+        }
+        catch
+        {
+            try { Stop(); } catch { }
+            if (AgentContext.Container.StartRetryInterval <= 0)
+                throw;
+            Task.Run(async () =>
+            {
+                while (!AgentStartCancellationToken.IsCancellationRequested)
+                {
+                    await Task.Delay(AgentContext.Container.StartRetryInterval, AgentStartCancellationToken);
+                    try
+                    {
+                        Start();
+                        break;
+                    }
+                    catch (Exception ex)
+                    {
+                        try { Stop(); } catch { }
+                        AgentContext.LogError($"启动容器时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
+                    }
+                }
+            });
+        }
     }
 
-    public virtual void Stop()
+    void IAgent.Stop()
     {
+        try
+        {
+            Stop();
+        }
+        catch (Exception ex)
+        {
+            AgentContext.LogError($"停止容器时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
+        }
+        cts?.Cancel();
+        cts = null;
         AgentContext.RaiseEvent_FunctionListChanged();
         AbstractSessionFunction[] sessionFunctions = null;
         lock (sessionFunctionDict)
@@ -40,8 +83,14 @@ public abstract class AbstractAgent : IAgent
             sessionFunctionDict.Clear();
         }
         foreach (var function in sessionFunctions)
-            function.Stop();
+            function.Stop();        
     }
+
+
+
+    public virtual void Start() { }
+
+    public virtual void Stop() { }
 
     public virtual FunctionInfo[] GetFunctionList()
     {

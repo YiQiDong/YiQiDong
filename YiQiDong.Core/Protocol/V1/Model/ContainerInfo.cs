@@ -73,6 +73,10 @@ namespace YiQiDong.Protocol.V1.Model
         /// </summary>
         public virtual int TransportTimeout { get; set; } = 60000;
         /// <summary>
+        /// 启动重试间隔
+        /// </summary>
+        public virtual int StartRetryInterval { get; set; } = 5000;
+        /// <summary>
         /// 日志级别
         /// </summary>
         public virtual LogLevel LogLevel { get; set; } = LogLevel.Info;
@@ -82,7 +86,7 @@ namespace YiQiDong.Protocol.V1.Model
             try { return (ContainerInfo)JsonSerializer.Deserialize(content, typeof(ContainerInfo), ContainerInfoSerializerContext.Default2); }
             catch { return null; }
         }
-        
+
         public string ToJson()
         {
             return JsonSerializer.Serialize(this, ContainerInfoSerializerContext.Default2.ContainerInfo);

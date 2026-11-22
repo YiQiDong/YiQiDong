@@ -60,6 +60,16 @@ namespace YiQiDong.Model
                 base.TransportTimeout = value;
             }
         }
+        public override int StartRetryInterval
+        {
+            get => base.StartRetryInterval;
+            set
+            {
+                if (value < 0)
+                    return;
+                base.StartRetryInterval = value;
+            }
+        }
 
         public string EnableRecordLogStr
         {

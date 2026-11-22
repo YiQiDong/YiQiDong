@@ -185,7 +185,7 @@
                         <label>传输超时</label>
                         <InputNumber class="form-control" @bind-Value="createModel.TransportTimeout" />
                         <ValidationMessage For="@(() => createModel.TransportTimeout)" />
-                        <small id="passwordHelpBlock" class="form-text text-muted">
+                        <small class="form-text text-muted">
                             单位：毫秒
                         </small>
                     </div>
@@ -193,7 +193,15 @@
             </TabPane>
             <TabPane Key="6">
                 <Tab>其他</Tab>
-                <ChildContent>                    
+                <ChildContent>
+                    <div class="form-group">
+                        <label>启动重试间隔</label>
+                        <InputNumber class="form-control" @bind-Value="createModel.StartRetryInterval" />
+                        <ValidationMessage For="@(() => createModel.StartRetryInterval)" />
+                        <small class="form-text text-muted">
+                            单位：毫秒。启动失败时自动重试间隔
+                        </small>
+                    </div>
                     <div class="form-group">
                         <label>启动警告</label>
                         <InputTextArea class="form-control" @bind-Value="createModel.StartWarning" />

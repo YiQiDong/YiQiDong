@@ -5,7 +5,7 @@
         <DataAnnotationsValidator />
         <Tabs NavTabsExtraClass="mb-3">
             <TabPane Key="1">
-                <Tab>通用</Tab>
+                <Tab>基本</Tab>
                 <ChildContent>
                     <div class="form-group">
                         <label>镜像</label>
@@ -73,8 +73,26 @@
                 </ChildContent>
             </TabPane>
             <TabPane Key="2">
-                <Tab>脚本</Tab>
+                <Tab>高级</Tab>
                 <ChildContent>
+                    <div class="form-group">
+                        <label>启动重试间隔</label>
+                        <InputNumber class="form-control" @bind-Value="createModel.StartRetryInterval" />
+                        <ValidationMessage For="@(() => createModel.StartRetryInterval)" />
+                        <small class="form-text text-muted">
+                            单位：毫秒。启动失败时自动重试间隔
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label>启动警告</label>
+                        <InputText class="form-control" @bind-Value="createModel.StartWarning" />
+                        <ValidationMessage For="@(() => createModel.StartWarning)" />
+                    </div>
+                    <div class="form-group">
+                        <label>停止警告</label>
+                        <InputText class="form-control" @bind-Value="createModel.StopWarning" />
+                        <ValidationMessage For="@(() => createModel.StopWarning)" />
+                    </div>
                     <div class="form-group">
                         <label>启动脚本</label>
                         <InputTextArea class="form-control" @bind-Value="createModel.StartScript" />
@@ -192,26 +210,8 @@
                 </ChildContent>
             </TabPane>
             <TabPane Key="6">
-                <Tab>其他</Tab>
+                <Tab>计划</Tab>
                 <ChildContent>
-                    <div class="form-group">
-                        <label>启动重试间隔</label>
-                        <InputNumber class="form-control" @bind-Value="createModel.StartRetryInterval" />
-                        <ValidationMessage For="@(() => createModel.StartRetryInterval)" />
-                        <small class="form-text text-muted">
-                            单位：毫秒。启动失败时自动重试间隔
-                        </small>
-                    </div>
-                    <div class="form-group">
-                        <label>启动警告</label>
-                        <InputTextArea class="form-control" @bind-Value="createModel.StartWarning" />
-                        <ValidationMessage For="@(() => createModel.StartWarning)" />
-                    </div>
-                    <div class="form-group">
-                        <label>停止警告</label>
-                        <InputTextArea class="form-control" @bind-Value="createModel.StopWarning" />
-                        <ValidationMessage For="@(() => createModel.StopWarning)" />
-                    </div>
                     <div class="form-group">
                         <label>定时启动</label>
                         <InputText class="form-control" @bind-Value="createModel.StartCron" />
@@ -238,7 +238,6 @@
                     </div>
                 </ChildContent>
             </TabPane>
-
         </Tabs>
         <button type="submit" class="btn btn-primary col-sm-5 col-md-4 col-lg-2">确定</button>
     </EditForm>

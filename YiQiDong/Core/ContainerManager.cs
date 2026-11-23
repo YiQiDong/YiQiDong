@@ -228,7 +228,7 @@ namespace YiQiDong.Core
             containerInfo.EncryptMode = newModel.EncryptMode;
             containerInfo.EncryptPadding = newModel.EncryptPadding;
             containerInfo.TransportTimeout = newModel.TransportTimeout;
-            containerInfo.StartRetryInterval = newModel.StartRetryInterval;
+            containerInfo.StartRetryIntervalSeconds = newModel.StartRetryIntervalSeconds;
             if ((containerInfo.Image == null
                 || !string.IsNullOrEmpty(newModel.ImageId))
                 && newModel.ImageId != containerInfo.ImageId)

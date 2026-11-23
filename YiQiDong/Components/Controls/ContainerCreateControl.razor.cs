@@ -108,7 +108,7 @@ namespace YiQiDong.Components.Controls
                 createModel.EncryptMode = Model.EncryptMode;
                 createModel.EncryptPadding = Model.EncryptPadding;
                 createModel.TransportTimeout = Model.TransportTimeout;
-                createModel.StartRetryInterval = Model.StartRetryInterval;
+                createModel.StartRetryIntervalSeconds = Model.StartRetryIntervalSeconds;
             }
         }
 

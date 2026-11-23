@@ -40,16 +40,17 @@ public abstract class AbstractAgent : IAgent
         }
         catch (Exception ex)
         {
-            AgentContext.LogError($"启动容器时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
+            AgentContext.LogError($"启动容器时出错，原因：{ExceptionUtils.GetExceptionMessage(ex)}");
+            AgentContext.LogDebug(ExceptionUtils.GetExceptionString(ex));
             try { Stop(); } catch { }
-            if (!AgentContext.IsContainerRuning || AgentContext.Container.StartRetryInterval <= 0)
+            if (!AgentContext.IsContainerRuning || AgentContext.Container.StartRetryIntervalSeconds <= 0)
                 throw;
             Task.Run(async () =>
             {
                 while (!cancellationToken.IsCancellationRequested)
                 {
-                    AgentContext.LogInfo($"将在{AgentContext.Container.StartRetryInterval}毫秒后再次尝试启动...");
-                    await Task.Delay(AgentContext.Container.StartRetryInterval, cancellationToken);
+                    AgentContext.LogInfo($"将在{AgentContext.Container.StartRetryIntervalSeconds}秒后再次尝试启动...");
+                    await Task.Delay(AgentContext.Container.StartRetryIntervalSeconds, cancellationToken);
                     try
                     {
                         Start();
@@ -60,7 +61,8 @@ public abstract class AbstractAgent : IAgent
                     catch (Exception ex)
                     {
                         try { Stop(); } catch { }
-                        AgentContext.LogError($"启动容器时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
+                        AgentContext.LogError($"启动容器时出错，原因：{ExceptionUtils.GetExceptionMessage(ex)}");
+                        AgentContext.LogDebug(ExceptionUtils.GetExceptionString(ex));
                     }
                 }
             });
@@ -75,7 +77,8 @@ public abstract class AbstractAgent : IAgent
         }
         catch (Exception ex)
         {
-            AgentContext.LogError($"停止容器时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
+            AgentContext.LogError($"停止容器时出错，原因：{ExceptionUtils.GetExceptionMessage(ex)}");
+            AgentContext.LogDebug(ExceptionUtils.GetExceptionString(ex));
         }
         cts?.Cancel();
         cts = null;

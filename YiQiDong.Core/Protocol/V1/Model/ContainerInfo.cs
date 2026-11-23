@@ -73,9 +73,9 @@ namespace YiQiDong.Protocol.V1.Model
         /// </summary>
         public virtual int TransportTimeout { get; set; } = 60000;
         /// <summary>
-        /// 启动重试间隔
+        /// 启动重试间隔秒秋数
         /// </summary>
-        public virtual int StartRetryInterval { get; set; } = 5000;
+        public virtual int StartRetryIntervalSeconds { get; set; } = 5;
         /// <summary>
         /// 日志级别
         /// </summary>

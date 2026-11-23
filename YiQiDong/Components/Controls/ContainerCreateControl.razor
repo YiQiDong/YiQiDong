@@ -77,10 +77,10 @@
                 <ChildContent>
                     <div class="form-group">
                         <label>启动重试间隔</label>
-                        <InputNumber class="form-control" @bind-Value="createModel.StartRetryInterval" />
-                        <ValidationMessage For="@(() => createModel.StartRetryInterval)" />
+                        <InputNumber class="form-control" @bind-Value="createModel.StartRetryIntervalSeconds" />
+                        <ValidationMessage For="@(() => createModel.StartRetryIntervalSeconds)" />
                         <small class="form-text text-muted">
-                            单位：毫秒。启动失败时自动重试间隔
+                            单位：秒。启动失败时自动重试间隔
                         </small>
                     </div>
                     <div class="form-group">

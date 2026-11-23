@@ -31,26 +31,30 @@ public abstract class AbstractAgent : IAgent
     {
         cts?.Cancel();
         cts = new CancellationTokenSource();
-        AgentStartCancellationToken = cts.Token;
+        var cancellationToken = AgentStartCancellationToken = cts.Token;
 
         AgentContext.RaiseEvent_FunctionListChanged();
         try
         {
             Start();
         }
-        catch
+        catch (Exception ex)
         {
+            AgentContext.LogError($"启动容器时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
             try { Stop(); } catch { }
-            if (AgentContext.Container.StartRetryInterval <= 0)
+            if (!AgentContext.IsContainerRuning || AgentContext.Container.StartRetryInterval <= 0)
                 throw;
             Task.Run(async () =>
             {
-                while (!AgentStartCancellationToken.IsCancellationRequested)
+                while (!cancellationToken.IsCancellationRequested)
                 {
-                    await Task.Delay(AgentContext.Container.StartRetryInterval, AgentStartCancellationToken);
+                    AgentContext.LogInfo($"将在{AgentContext.Container.StartRetryInterval}毫秒后再次尝试启动...");
+                    await Task.Delay(AgentContext.Container.StartRetryInterval, cancellationToken);
                     try
                     {
                         Start();
+                        if (cancellationToken.IsCancellationRequested)
+                            Stop();
                         break;
                     }
                     catch (Exception ex)
@@ -88,9 +92,9 @@ public abstract class AbstractAgent : IAgent
 
 
 
-    public virtual void Start() { }
+    protected virtual void Start() { }
 
-    public virtual void Stop() { }
+    protected virtual void Stop() { }
 
     public virtual FunctionInfo[] GetFunctionList()
     {

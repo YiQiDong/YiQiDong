@@ -36,15 +36,15 @@ namespace YiQiDong.Agent
             return agentType.GetConfigFiles();
         }
 
-        public override void Start()
+        protected override void Start()
         {
             if (agentType == null)
                 throw new ApplicationException("Agent尚未初始化！");
-            base.Start();            
+            base.Start();
             agentType.Start();
         }
 
-        public override void Stop()
+        protected override void Stop()
         {
             if (agentType == null)
                 throw new ApplicationException($"agentType is null,Image.AgentType: {AgentContext.Container.Image.AgentType}");
@@ -52,9 +52,9 @@ namespace YiQiDong.Agent
             {
                 agentType.Stop();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                AgentContext.LogError("停止容器时出错，原因："+ExceptionUtils.GetExceptionString(ex));
+                AgentContext.LogError("停止容器时出错，原因：" + ExceptionUtils.GetExceptionString(ex));
             }
             base.Stop();
         }

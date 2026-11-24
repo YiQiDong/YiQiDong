@@ -50,7 +50,7 @@ public abstract class AbstractAgent : IAgent
                 while (!cancellationToken.IsCancellationRequested)
                 {
                     AgentContext.LogInfo($"将在{AgentContext.Container.StartRetryIntervalSeconds}秒后再次尝试启动...");
-                    await Task.Delay(AgentContext.Container.StartRetryIntervalSeconds, cancellationToken);
+                    await Task.Delay(TimeSpan.FromSeconds(AgentContext.Container.StartRetryIntervalSeconds), cancellationToken);
                     try
                     {
                         Start();

@@ -429,7 +429,7 @@ public class ContainerContext : IDisposable
             var cpuUsedPercent = Program.SystemInfoContext.CpuInfo.UsedPercent;
             if (cpuUsedPercent > 90)
             {
-                pushLog(LogLevel.Info, $"[平台]当前CPU使用率[{cpuUsedPercent}%]较高,稍等一会儿再尝试启用容器...");
+                pushLog(LogLevel.Info, $"[平台]当前CPU使用率[{cpuUsedPercent}%]较高,{Program.Config.AgentInitInterval}毫秒后再试.");
                 Thread.Sleep(Program.Config.AgentInitInterval);
                 continue;
             }

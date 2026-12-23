@@ -54,6 +54,8 @@ namespace YiQiDong.Core
             containerIdContainerDict = new();
             containerNameContainerDict = new();
             
+            Thread.Sleep(Program.Config.AgentInitInterval);
+            
             foreach (var containerFolder in Directory.GetDirectories(containersFolder))
             {
                 var containerMetaFile = Path.Combine(containerFolder, Consts.CONTAINER_META_FILE);

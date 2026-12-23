@@ -370,8 +370,8 @@ public class ContainerContext : IDisposable
 
         if (Process != null)
             return;
+
         QpServer containerServer = null;
-        pushLog(LogLevel.Info, "[平台]正在启用容器...");
         var imageInfo = containerInfo.Image;
         if (imageInfo == null)
         {
@@ -424,6 +424,18 @@ public class ContainerContext : IDisposable
                 }
             }
         }
+        while (true)
+        {
+            var cpuUsedPercent = Program.SystemInfoContext.CpuInfo.UsedPercent;
+            if (cpuUsedPercent > 90)
+            {
+                pushLog(LogLevel.Info, $"[平台]当前CPU使用率[{cpuUsedPercent}%]较高,稍等一会儿再尝试启用容器...");
+                Thread.Sleep(Program.Config.AgentInitInterval);
+                continue;
+            }
+            break;
+        }
+        pushLog(LogLevel.Info, "[平台]正在启用容器...");
         var psi = new ProcessStartInfo() { WorkingDirectory = imageFolder };
         //如果没有AgentExecute，则由YiQiDong启动加载
         if (string.IsNullOrEmpty(imageInfo.AgentExecute))
@@ -617,7 +629,7 @@ public class ContainerContext : IDisposable
         var process = Process;
         var processChannel = ProcessChannel;
 
-        if (process == null || processChannel == null)
+        if (process == null)
             return;
 
         Process = null;
@@ -633,7 +645,7 @@ public class ContainerContext : IDisposable
         }
         catch (Exception ex)
         {
-            pushLog(LogLevel.Error, $"[PID:{process?.Id}]清空代理规则时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
+            pushLog(LogLevel.Error, $"清空代理规则时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
         }
         try
         {
@@ -646,7 +658,7 @@ public class ContainerContext : IDisposable
         }
         catch (Exception ex)
         {
-            pushLog(LogLevel.Error, $"[PID:{process?.Id}]停止连接通道时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
+            pushLog(LogLevel.Error, $"停止连接通道时出错，原因：{ExceptionUtils.GetExceptionString(ex)}");
         }
         try
         {

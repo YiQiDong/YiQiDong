@@ -137,7 +137,7 @@ public class AgentContext
 
         Client.Disconnected += (sender, e) =>
         {
-            Console.Error.WriteLine("与易启动南向接口的连接已断开，容器进程正在退出...");
+            Console.Error.WriteLine($"与易启动南向接口的连接已断开，原因：{ExceptionUtils.GetExceptionString(Client.LastException)}。{Environment.NewLine}容器进程正在退出...");
             Dispose();
         };
         try

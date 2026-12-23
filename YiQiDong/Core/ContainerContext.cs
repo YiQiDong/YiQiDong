@@ -613,6 +613,7 @@ public class ContainerContext : IDisposable
     {
         IsConnected = false;
 
+        await Task.Delay(TimeSpan.FromSeconds(ContainerInfo.StartRetryIntervalSeconds));
         var process = Process;
         var processChannel = ProcessChannel;
 
@@ -621,8 +622,6 @@ public class ContainerContext : IDisposable
 
         Process = null;
         ProcessChannel = null;
-
-
         
         //清空代理规则
         try
@@ -681,7 +680,7 @@ public class ContainerContext : IDisposable
 
     private void Channel_Disconnected(object sender, EventArgs e)
     {
-        pushLog(LogLevel.Info, $"[平台][PID:{Process?.Id}]到容器的连接已经断开，原因：{ExceptionUtils.GetExceptionMessage(ProcessChannel?.LastException)}");
+        pushLog(LogLevel.Info, $"[平台][PID:{Process?.Id}]到容器的连接已经断开，原因：{ExceptionUtils.GetExceptionString(ProcessChannel?.LastException)}");
         _ = afterContainerDisconnected();
     }
 
